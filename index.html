@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tip Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="calculator">
+    <h2>Tip Calculator</h2>
+    
+    <input type="number" id="billAmount" placeholder="Enter bill amount" step="0.01">
+    
+    <select id="tipPercentage">
+      <option value="15">15%</option>
+      <option value="10">10%</option>
+      <option value="20">20%</option>
+      <option value="25">25%</option>
+      <option value="custom">Custom</option>
+    </select>
+    
+    <input type="number" id="customTip" placeholder="Enter custom %" style="display:none;">
+    
+    <button onclick="calculateTip()">Calculate</button>
+    
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const tipSelect = document.getElementById("tipPercentage");
+    const customTipInput = document.getElementById("customTip");
+
+    tipSelect.addEventListener("change", function() {
+      if (this.value === "custom") {
+        customTipInput.style.display = "block";
+      } else {
+        customTipInput.style.display = "none";
+      }
+    });
+
+    function calculateTip() {
+      const billAmount = parseFloat(document.getElementById("billAmount").value);
+      let tipPercentage = tipSelect.value === "custom" 
+                          ? parseFloat(customTipInput.value) 
+                          : parseFloat(tipSelect.value);
+
+      if (isNaN(billAmount) || isNaN(tipPercentage)) {
+        document.getElementById("result").innerText = "⚠ Please enter valid values.";
+        return;
+      }
+
+      const tip = (billAmount * tipPercentage) / 100;
+      const total = billAmount + tip;
+
+      document.getElementById("result").innerHTML = 
+        `Bill: $${billAmount.toFixed(2)} <br>
+         Tip (${tipPercentage}%): $${tip.toFixed(2)} <br>
+         <strong>Total: $${total.toFixed(2)}</strong>`;
+    }
+  </script>
+</body>
+</html>
